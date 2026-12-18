@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAVA WEAR — Korean Premium Knitwear & Cardigan Rajut</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff7f9;color:#422130;font-family:Arial,sans-serif}
+header{padding:14px 6%;display:flex;align-items:center;justify-content:space-between;background:#fffafc;position:sticky;top:0;z-index:5;border-bottom:1px solid #f0d5e0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:2px;color:#c24776}
+.brand-sub{font-size:9px;letter-spacing:4px;color:#875f70;text-align:center;margin-top:3px;font-weight:bold}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:#422130;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;font:inherit}
+input,textarea,select{font:inherit}
+.hero{padding:45px 6%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:radial-gradient(circle at top left,#ffeef4 0%,#fff7f9 65%)}
+.hero h1{font:clamp(40px,5.6vw,70px) Georgia,serif;line-height:1.06;margin:16px 0;color:#422130}
+.hero h1 em,h2 em{color:#c24776;font-weight:normal;font-style:italic}
+.hero p{color:#7d5667;line-height:1.8;max-width:450px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b84b76;text-transform:uppercase;font-weight:bold}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:390px;object-fit:cover;border-radius:10px;border:3px solid #f7d9e5;box-shadow:0 12px 30px #c2477618}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:#fffafce6;border:1px solid #f0d5e0;padding:10px 14px;border-radius:8px;font-size:12px;color:#422130}
+.hero-badge strong{color:#c24776;display:block;font-family:Georgia,serif;font-size:14px}
+.btn{background:#c24776;color:white;padding:13px 20px;margin-top:12px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:bold}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-outline{background:#fff;color:#422130;border:1px solid #e6c2d1;padding:11px 16px;border-radius:6px}
+.btn-soft{background:#f9dce7;color:#422130;padding:11px 16px;border-radius:6px;font-weight:bold}
+.btn-danger{background:#fde2e0;color:#9f2c21;padding:10px 14px;border-radius:6px}
+.btn-sm{padding:7px 12px;font-size:12px;margin-top:0}
+.section{padding:45px 6%}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:16px}
+h2{font:36px Georgia,serif;margin:10px 0 20px;color:#422130}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.filters button{padding:9px 15px;border:1px solid #e8cad7;background:#fff;color:#5c3747;border-radius:30px}
+.filters button.active{background:#c24776;border-color:#c24776;color:white}
+.search{width:100%;max-width:340px;padding:12px;border:1px solid #e8cad7;background:white;border-radius:6px;color:#422130}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{min-width:0;position:relative}
+.photo{position:relative;background:#fcebf1;border-radius:8px;overflow:hidden;border:1px solid #f5dde7}
+.photo img{width:100%;height:270px;object-fit:cover;display:block;cursor:pointer}
+.heart{position:absolute;right:10px;top:10px;background:#fff;color:#c24776;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.sold-overlay{position:absolute;inset:0;background:#fff7f9cc;display:flex;align-items:center;justify-content:center;font-weight:bold;letter-spacing:2px;font-size:13px;color:#a63762;pointer-events:none}
+.info{padding:12px 0}
+.info h3{font-size:14px;margin:5px 0 6px;color:#422130}
+.info p{font-size:12px;color:#875f70;margin:0 0 10px}
+.price{font-weight:bold;font-size:14px;color:#b83f6d}
+.old{color:#a88a97;text-decoration:line-through;font-size:12px;margin-left:6px}
+.add{display:block;width:100%;background:#f9dce7;color:#422130;padding:11px;margin-top:10px;border-radius:6px;font-weight:bold}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.story{background:linear-gradient(135deg,#fcebf1 0%,#f9dce7 100%);padding:44px 6%;line-height:1.8;border-top:1px solid #f0d5e0;border-bottom:1px solid #f0d5e0}
+footer{text-align:center;padding:28px 6%;color:#875f70;font-size:12px;line-height:1.9;background:#fffafc}
+footer a{color:#b83f6d;text-decoration:underline;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:#2b111c88;z-index:10;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fffafc;width:100%;max-width:680px;max-height:92vh;overflow:auto;padding:24px;position:relative;border-radius:10px;border:1px solid #f0d5e0}
+.modal.wide{max-width:900px}
+.close{float:right;background:transparent;font-size:24px;line-height:1;padding:0 4px;color:#875f70}
+.modal-content{display:grid;grid-template-columns:1fr 1fr;gap:20px;clear:both}
+.modal-content img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+.sizes{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+.sizes button{border:1px solid #e6c2d1;background:white;color:#422130;padding:9px 15px;border-radius:6px}
+.sizes button.selected{background:#c24776;border-color:#c24776;color:white}
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3dfe7}
+.cart-left{display:flex;gap:12px;align-items:center}
+.cart-left img{width:58px;height:70px;object-fit:cover;border-radius:6px}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:8px}
+.qty button{border:1px solid #e6c2d1;background:white;color:#422130;width:26px;height:26px;border-radius:4px}
+.remove-btn{background:transparent;color:#c24776;font-size:12px;text-decoration:underline;margin-left:10px}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 22px;clear:both}
+.step-item{padding:8px;border-bottom:3px solid #f0d5e0;font-size:12px;color:#9b7786}
+.step-item.active{border-color:#c24776;color:#c24776;font-weight:bold}
+.step-item.done{border-color:#e08cad;color:#b84b76}
+.checkout-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:start}
+.box{background:white;border:1px solid #f0d5e0;padding:18px;border-radius:8px;margin-bottom:14px}
+.box h3{margin:0 0 14px;font-size:16px;font-family:Georgia,serif;color:#422130}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:#6d4657;margin-bottom:5px;font-weight:bold}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid #e6c2d1;background:#fffdfd;border-radius:6px;font-size:14px;color:#422130}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#c02e47;font-size:11px;margin-top:4px;display:block}
+.option-card{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #eed2de;padding:12px;border-radius:6px;margin-bottom:10px;cursor:pointer;background:#fff}
+.option-card.selected{border:2px solid #c24776;background:#fff4f8}
+.option-card small{display:block;color:#875f70;margin-top:3px;font-size:12px}
+.badge{display:inline-block;padding:3px 9px;font-size:11px;border-radius:20px;background:#fcebf1;color:#a63762;font-weight:bold}
+.badge.green{background:#dff3e4;color:#216e39}
+.badge.amber{background:#fff0d4;color:#8a5a00}
+.badge.red{background:#fde2e0;color:#9f2c21}
+.promo-row{display:flex;gap:8px}
+.promo-row input{flex:1;padding:10px;border:1px solid #e6c2d1;border-radius:6px;text-transform:uppercase;color:#422130}
+.promo-hints{font-size:11px;color:#875f70;margin-top:6px}
+.sum-line{display:flex;justify-content:space-between;font-size:13px;margin:8px 0;color:#6d4657}
+.sum-total{display:flex;justify-content:space-between;font-size:16px;font-weight:bold;border-top:1px solid #f0d5e0;padding-top:12px;margin-top:12px;color:#422130}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pay-hero{text-align:center;background:white;border:1px solid #f0d5e0;padding:20px;border-radius:8px;margin-bottom:16px}
+.timer{font-size:20px;font-weight:bold;color:#c02e47;letter-spacing:1px;margin:6px 0}
+.va-box{background:#fff4f8;border:1px dashed #df9db7;padding:14px;border-radius:6px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.va-num{font-size:20px;font-weight:bold;letter-spacing:1.5px;font-family:monospace;color:#422130}
+.qr-wrap{display:inline-block;background:white;padding:14px;border:1px solid #eed2de;border-radius:8px;margin:10px 0}
+.guide{text-align:left;font-size:13px;line-height:1.7;color:#6d4657;background:#fff7f9;padding:14px;border-radius:6px;margin-top:12px}
+.guide ol{margin:6px 0 0;padding-left:18px}
+.receipt{background:white;border:1px solid #f0d5e0;padding:24px;border-radius:8px}
+.receipt-head{text-align:center;border-bottom:1px dashed #e6c2d1;padding-bottom:16px;margin-bottom:16px}
+.check-icon{width:54px;height:54px;border-radius:50%;background:#dff3e4;color:#216e39;display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:8px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-bottom:16px}
+.meta-grid div{background:#fff7f9;padding:10px;border-radius:6px}
+.order-card{background:white;border:1px solid #f0d5e0;padding:14px;border-radius:8px;margin-bottom:12px}
+.admin-tabs{display:flex;gap:8px;border-bottom:1px solid #f0d5e0;padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap;clear:both}
+.admin-tabs button{padding:8px 14px;border-radius:20px;background:#fcebf1;color:#422130;font-size:13px}
+.admin-tabs button.active{background:#c24776;color:white}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-card{background:white;border:1px solid #f0d5e0;padding:12px;border-radius:8px}
+.stat-card small{color:#875f70;font-size:11px;display:block}
+.stat-card strong{font-size:18px;color:#c24776}
+.admin-prod-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;border:1px solid #f0d5e0;padding:12px;border-radius:8px;margin-bottom:10px;flex-wrap:wrap}
+.admin-prod-left{display:flex;gap:12px;align-items:center}
+.admin-prod-left img{width:56px;height:66px;object-fit:cover;border-radius:6px;background:#fcebf1}
+.size-checks{display:flex;gap:10px;flex-wrap:wrap}
+.size-checks label{display:inline-flex;align-items:center;gap:5px;font-size:13px;background:#fff7f9;border:1px solid #e6c2d1;padding:6px 10px;border-radius:6px;cursor:pointer}
+.size-checks input{width:auto;margin:0}
+.img-preview{width:100px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #e6c2d1;background:#fcebf1;display:block;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#422130;color:white;padding:11px 18px;border-radius:30px;font-size:13px;z-index:30;display:none}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.photo img{height:230px}nav{gap:12px}.hero-visual img{height:300px}.checkout-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr}}
+@media(max-width:540px){header{padding:14px 4%;flex-wrap:wrap;gap:12px}.brand-name{font-size:21px}nav{order:3;width:100%;justify-content:space-between}nav a{font-size:12px}.hero{padding:28px 5%;grid-template-columns:1fr}.hero-visual img{height:270px}.section{padding:32px 5%}.heading{display:block}.search{max-width:none}.photo img{height:200px}.info h3{font-size:13px}.modal-content{grid-template-columns:1fr}.modal-content img{height:240px}.row-2,.meta-grid{grid-template-columns:1fr}.stepper{font-size:11px}h2{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="34" r="24" fill="#fcebf1" stroke="#f0d5e0" stroke-width="2"/>
+      <path d="M32 14C26 9 20 11 22 16C24 19 30 16 32 14Z" fill="#e87ca3" stroke="#c24776" stroke-width="1.6"/>
+      <path d="M32 14C38 9 44 11 42 16C40 19 34 16 32 14Z" fill="#e87ca3" stroke="#c24776" stroke-width="1.6"/>
+      <circle cx="32" cy="14" r="2.3" fill="#c24776"/>
+      <circle cx="32" cy="37" r="11" fill="#c24776"/>
+      <path d="M23 32C28 35 36 33 41 30M22 37C28 40 36 39 42 36M25 43C30 45 36 44 40 42" stroke="#fff7f9" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M42 42C47 43 49 38 47 36C45 34 43 37 46 39" stroke="#c24776" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M16 25L17.2 28L20 29L17.2 30L16 33L14.8 30L12 29L14.8 28Z" fill="#c24776"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">ZAVA</span>
+      <span class="brand-sub">— WEAR —</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#story">Our Story</a>
+    <a href="#" onclick="event.preventDefault();showOrders()">Pesanan (<span id="orderCount">0</span>)</a>
+    <a href="#" onclick="event.preventDefault();showCart()">Bag (<span id="count">0</span>)</a>
+    <span id="ownerNav"></span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">KOREAN PREMIUM KNITWEAR · CARDIGAN RAJUT</div>
+    <h1>Soft knits.<br><em>Sweet</em> feelings.</h1>
+    <p>ZAVA WEAR menghadirkan cardigan rajut &amp; knitwear premium bergaya Korea yang lembut, manis, dan nyaman dipakai setiap hari.</p>
+    <button class="btn" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">Belanja sekarang ↗</button>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Koleksi ZAVA WEAR">
+    <div class="hero-badge">
+      <strong>ZAVA WEAR</strong>
+      Korean Premium Knitwear • Cardigan Rajut
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="eyebrow">CURATED WITH LOVE</div>
+  <div class="heading"><h2>Pieces to <em>love</em></h2><button class="btn" onclick="showCart()">🛍 Keranjang</button></div>
+  <input class="search" id="search" placeholder="Cari cardigan, knitwear, blouse..." oninput="render()">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="story" id="story">
+  <div class="eyebrow">A NOTE FROM ZAVA WEAR</div>
+  <h2>Warm knits that feel like <em>coming home.</em></h2>
+  <p>Terinspirasi dari kelembutan gaya Korea, <strong>ZAVA WEAR</strong> mengkurasi cardigan rajut dan busana sehari-hari dengan warna pastel lembut, benang pilihan berkualitas, dan siluet manis yang mudah dipadupadankan.</p>
+</section>
+
+<footer id="footer"></footer>
+
+<div class="overlay" id="detail"><div class="modal"><button class="close" onclick="closeModal('detail')">×</button><div id="detailBody"></div></div></div>
+<div class="overlay" id="cart"><div class="modal"><button class="close" onclick="closeModal('cart')">×</button><h2>Shopping Bag</h2><div id="cartBody"></div></div></div>
+<div class="overlay" id="checkout"><div class="modal wide"><button class="close" onclick="closeModal('checkout')">×</button><div id="checkoutBody"></div></div></div>
+<div class="overlay" id="orders"><div class="modal"><button class="close" onclick="closeModal('orders')">×</button><h2>Riwayat Pesanan</h2><div id="ordersBody"></div></div></div>
+<div class="overlay" id="adminAuth"><div class="modal" style="max-width:440px"><button class="close" onclick="closeModal('adminAuth')">×</button><div id="adminAuthBody"></div></div></div>
+<div class="overlay" id="adminPanel"><div class="modal wide"><button class="close" onclick="closeModal('adminPanel')">×</button><div id="adminPanelBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_ITEMS=[
+ {id:1,name:"Mina Soft Knit Cardigan",cat:"Knitwear",price:189000,old:229000,color:"Soft Pink",tag:"BEST SELLER",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=700&q=80",desc:"Cardigan rajut premium ZAVA WEAR yang lembut, adem, dan manis dipadukan dengan inner kaos atau dress."},
+ {id:2,name:"Hana Ribbon Blouse",cat:"Blouse",price:159000,color:"Ivory",tag:"NEW",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1564257577-7a3d5e9c7f7b?auto=format&fit=crop&w=700&q=80",desc:"Blouse manis beraksen pita dengan bahan katun ringan yang nyaman dipakai seharian."},
+ {id:3,name:"Zava Daily Wide Pants",cat:"Bottoms",price:199000,color:"Blush Cream",sizes:["S","M","L","XL"],inStock:true,img:"https://images.unsplash.com/photo-1506629905607-d9a8a1a5f4f0?auto=format&fit=crop&w=700&q=80",desc:"Celana high-waist potongan lurus yang memberi siluet jenjang dan rapi."},
+ {id:4,name:"Yuna Weekend Dress",cat:"Dress",price:249000,old:289000,color:"Rose Pink",tag:"LIMITED",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",desc:"Midi dress feminin untuk kafe hopping, acara santai, atau liburan akhir pekan."},
+ {id:5,name:"Daisy Cropped Knit Outer",cat:"Outerwear",price:279000,color:"Cream",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1548624149-f4e6f3e6f9c4?auto=format&fit=crop&w=700&q=80",desc:"Outer cropped berstruktur ringan untuk tampilan sweet-casual ala Korea."},
+ {id:6,name:"Sora Pleated Midi Skirt",cat:"Bottoms",price:179000,color:"Dusty Rose",tag:"NEW",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",desc:"Rok lipit jatuh sempurna dengan pinggang elastis yang nyaman."},
+ {id:7,name:"Cloud Nine Knit Sweater",cat:"Knitwear",price:219000,color:"Baby Pink",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",desc:"Sweater rajut hangat bertekstur halus dalam warna pastel lembut khas ZAVA WEAR."},
+ {id:8,name:"Luna Everyday Shirt",cat:"Blouse",price:149000,old:169000,color:"White",tag:"SALE",sizes:["S","M","L","XL"],inStock:true,img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",desc:"Kemeja basic wajib punya yang mudah di-mix and match untuk kerja maupun santai."}
+];
+const DEFAULT_OWNER={email:"owner@zavawear.id",pass:"zavawear123",wa:"08811770613"};
+const couriers=[
+ {id:"jne_reg",name:"JNE Reguler",eta:"Estimasi 2–3 hari kerja",cost:18000,freeEligible:true},
+ {id:"jnt_exp",name:"J&T Express",eta:"Estimasi 2–3 hari kerja",cost:17000,freeEligible:true},
+ {id:"sicepat",name:"SiCepat BEST",eta:"Estimasi 1–2 hari kerja",cost:24000,freeEligible:false},
+ {id:"gosend",name:"GoSend / Grab Same Day",eta:"Tiba hari ini (Jabodetabek)",cost:30000,freeEligible:false}
+];
+const promos={
+ "ZAVA10":{label:"Diskon 10% (maks Rp50.000)",min:0,calc:sub=>Math.min(Math.round(sub*0.1),50000)},
+ "WELCOME20":{label:"Potongan Rp20.000 (min. belanja Rp150.000)",min:150000,calc:()=>20000},
+ "GRATISONGKIR":{label:"Potongan ongkir hingga Rp20.000",min:100000,calc:(_,ship)=>Math.min(ship,20000)}
+};
+const vaBanks={bca:{name:"BCA Virtual Account",prefix:"3901"},mandiri:{name:"Mandiri Virtual Account",prefix:"8950"},bni:{name:"BNI Virtual Account",prefix:"8808"},bri:{name:"BRI Virtual Account",prefix:"7721"}};
+const ewallets={gopay:"GoPay",ovo:"OVO",dana:"DANA",shopeepay:"ShopeePay"};
+const ALL_SIZES=["XS","S","M","L","XL","All Size"];
+
+const money=n=>"Rp"+Math.max(0,Math.round(n)).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{notify("Penyimpanan penuh! Gunakan foto lebih kecil atau URL gambar.");return false;}};
+const to
